@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Urmilla Kher | Personal Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --pink: #e65f8b;
+    --dark-pink: #9f315b;
+    --light-pink: #fff1f6;
+    --soft-pink: #fbd6e3;
+    --rose: #c94d77;
+    --cream: #fffafc;
+    --text: #30252a;
+    --muted: #76666d;
+    --white: #ffffff;
+    --border: #f0dce4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+html {
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* =========================
+   LANGUAGE SYSTEM
+========================= */
+
+.gujarati {
+    display: none;
+}
+
+body.gujarati-mode .english {
+    display: none !important;
+}
+
+body.gujarati-mode .gujarati {
+    display: inline;
+}
+
+body.gujarati-mode div.gujarati,
+body.gujarati-mode section.gujarati {
+    display: block;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+
+    height: 78px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 6%;
+
+    background: rgba(255,255,255,.90);
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(230,95,139,.12);
+}
+
+.logo {
+    font-family: "Playfair Display", serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--dark-pink);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--text);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: .92rem;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.nav-links a:hover {
+    color: var(--pink);
+}
+
+.language-button {
+    border: none;
+    background: var(--pink);
+    color: white;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.language-button:hover {
+    background: var(--dark-pink);
+    transform: translateY(-2px);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+    padding: 150px 7% 90px;
+
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 80px;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at 5% 10%, #ffe0ea 0, transparent 28%),
+        radial-gradient(circle at 90% 85%, #ffe5ee 0, transparent 28%),
+        var(--cream);
+}
+
+.hero-content {
+    max-width: 720px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--rose);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    margin-bottom: 20px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 32px;
+    height: 2px;
+    background: var(--pink);
+}
+
+.hero h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(4rem, 8vw, 7.5rem);
+    line-height: .95;
+    letter-spacing: -3px;
+    color: var(--text);
+}
+
+.hero h1 span {
+    color: var(--pink);
+}
+
+.hero-description {
+    max-width: 650px;
+    margin: 28px 0;
+    color: var(--muted);
+    font-size: 1.12rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    padding: 13px 23px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.primary-button {
+    background: var(--pink);
+    color: white;
+    box-shadow: 0 12px 25px rgba(230,95,139,.22);
+}
+
+.primary-button:hover {
+    background: var(--dark-pink);
+    transform: translateY(-3px);
+}
+
+.secondary-button {
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: white;
+}
+
+.secondary-button:hover {
+    border-color: var(--pink);
+    color: var(--pink);
+}
+
+/* HERO PHOTO */
+
+.hero-photo {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.photo-frame {
+    width: min(430px, 100%);
+    aspect-ratio: 4 / 5;
+
+    border-radius: 220px 220px 35px 35px;
+
+    background:
+        linear-gradient(
+            rgba(230,95,139,.08),
+            rgba(230,95,139,.08)
+        ),
+        url("urmilla.jpg") center/cover no-repeat;
+
+    box-shadow:
+        0 35px 70px rgba(90,40,60,.18);
+
+    border: 12px solid white;
+
+    position: relative;
+}
+
+.photo-frame::after {
+    content: "♥";
+
+    position: absolute;
+    right: -25px;
+    bottom: 35px;
+
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: var(--pink);
+    color: white;
+
+    border-radius: 50%;
+
+    font-size: 1.5rem;
+
+    box-shadow: 0 10px 25px rgba(230,95,139,.3);
+}
+
+/* =========================
+   GENERAL SECTIONS
+========================= */
+
+section {
+    padding: 110px 7%;
+}
+
+.section-heading {
+    max-width: 760px;
+    margin-bottom: 55px;
+}
+
+.section-label {
+    color: var(--pink);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: .78rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2.7rem, 5vw, 4.4rem);
+    line-height: 1.05;
+    color: var(--text);
+}
+
+.section-heading p {
+    margin-top: 18px;
+    color: var(--muted);
+    max-width: 680px;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about {
+    background: white;
+}
+
+.about-layout {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 75px;
+    align-items: start;
+}
+
+.about-card {
+    background: var(--light-pink);
+    border-radius: 28px;
+    padding: 35px;
+    border: 1px solid #f7dce7;
+}
+
+.about-card h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 2rem;
+    color: var(--dark-pink);
+    margin-bottom: 15px;
+}
+
+.about-card p {
+    color: var(--muted);
+}
+
+.about-text {
+    font-size: 1.08rem;
+}
+
+.about-text p {
+    margin-bottom: 22px;
+    color: #62545b;
+}
+
+.signature {
+    font-family: "Playfair Display", serif;
+    color: var(--pink);
+    font-size: 1.7rem;
+    margin-top: 30px;
+}
+
+/* =========================
+   INTERESTS
+========================= */
+
+.interests {
+    background: var(--light-pink);
+}
+
+.interest-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.interest-card {
+    background: white;
+    padding: 38px;
+    border-radius: 25px;
+    border: 1px solid #f5dbe5;
+    transition: .3s;
+}
+
+.interest-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 20px 45px rgba(150,50,90,.10);
+}
+
+.interest-icon {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+}
+
+.interest-card h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 2rem;
+    color: var(--dark-pink);
+    margin-bottom: 10px;
+}
+
+.interest-card p {
+    color: var(--muted);
+}
+
+/* =========================
+   HIGHLIGHTS
+========================= */
+
+.highlights {
+    background: white;
+}
+
+.highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.highlight {
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: #fffdfd;
+}
+
+.highlight-number {
+    color: var(--pink);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.highlight h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.65rem;
+    margin: 13px 0 10px;
+}
+
+.highlight p {
+    color: var(--muted);
+}
+
+/* =========================
+   FAMILY
+========================= */
+
+.family {
+    background:
+        linear-gradient(
+            135deg,
+            #fff0f5,
+            #ffe1eb
+        );
+}
+
+.family-content {
+    max-width: 900px;
+}
+
+.family-quote {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.25;
+    color: var(--dark-pink);
+}
+
+.family-text {
+    margin-top: 25px;
+    color: #695761;
+    font-size: 1.05rem;
+}
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery {
+    background: var(--cream);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr .7fr;
+    grid-template-rows: 250px 250px;
+    gap: 18px;
+}
+
+.gallery-item {
+    border-radius: 24px;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.gallery-item:nth-child(1) {
+    grid-row: span 2;
+    background-image: url("memory1.jpg");
+}
+
+.gallery-item:nth-child(2) {
+    background-image: url("memory2.jpg");
+}
+
+.gallery-item:nth-child(3) {
+    background-image: url("memory3.jpg");
+}
+
+.gallery-item:nth-child(4) {
+    background-image: url("memory4.jpg");
+}
+
+.gallery-item:nth-child(5) {
+    background-image: url("memory5.jpg");
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+
+    padding: 25px;
+
+    color: white;
+    font-weight: 700;
+
+    background: linear-gradient(
+        transparent,
+        rgba(35,15,25,.72)
+    );
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact {
+    background: #301f27;
+    color: white;
+}
+
+.contact .section-label {
+    color: #ff9fbd;
+}
+
+.contact .section-heading h2 {
+    color: white;
+}
+
+.contact .section-heading p {
+    color: #d8c7cf;
+}
+
+.contact-box {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    align-items: end;
+}
+
+.contact-details {
+    display: grid;
+    gap: 12px;
+}
+
+.contact-detail {
+    color: #eadce2;
+}
+
+.contact-button {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 30px;
+    background: var(--pink);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.contact-button:hover {
+    background: #f0789e;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #21151b;
+    color: #cdbbc3;
+    padding: 30px 7%;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+
+    flex-wrap: wrap;
+}
+
+footer strong {
+    color: #ff9fbd;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 900px) {
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a:nth-child(3),
+    .nav-links a:nth-child(4) {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-content {
+        margin: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-photo {
+        order: -1;
+    }
+
+    .photo-frame {
+        width: 310px;
+    }
+
+    .about-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .highlight-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media(max-width: 650px) {
+
+    .navbar {
+        height: auto;
+        min-height: 70px;
+        padding: 12px 18px;
+    }
+
+    .logo {
+        font-size: 1.3rem;
+    }
+
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-links a {
+        display: none;
+    }
+
+    .hero {
+        padding: 120px 22px 70px;
+    }
+
+    .hero h1 {
+        font-size: 4rem;
+        letter-spacing: -2px;
+    }
+
+    section {
+        padding: 75px 20px;
+    }
+
+    .interest-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(5, 240px);
+    }
+
+    .gallery-item:nth-child(1) {
+        grid-row: span 1;
+    }
+
+    footer {
+        text-align: center;
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav class="navbar">
+
+    <a href="#home" class="logo">
+        Urmilla <span>Kher</span>
+    </a>
+
+    <div class="nav-links">
+
+        <a href="#about">
+            <span class="english">About</span>
+            <span class="gujarati">મારા વિશે</span>
+        </a>
+
+        <a href="#interests">
+            <span class="english">Interests</span>
+            <span class="gujarati">મારી રુચિઓ</span>
+        </a>
+
+        <a href="#highlights">
+            <span class="english">Highlights</span>
+            <span class="gujarati">મારા જીવનની ખાસ બાબતો</span>
+        </a>
+
+        <a href="#gallery">
+            <span class="english">Gallery</span>
+            <span class="gujarati">ગેલેરી</span>
+        </a>
+
+        <a href="#contact">
+            <span class="english">Contact</span>
+            <span class="gujarati">સંપર્ક</span>
+        </a>
+
+        <button class="language-button" onclick="toggleLanguage()">
+            English / ગુજરાતી
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<header class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="english">
+
+            <div class="eyebrow">
+                Personal Portfolio
+            </div>
+
+            <h1>
+                Urmilla <span>Kher</span>
+            </h1>
+
+            <p class="hero-description">
+                Welcome to my personal portfolio — a place to
+                share my story, the things I love, the memories
+                I treasure, and the experiences that have shaped
+                my life.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#about" class="primary-button">
+                    Discover My Story
+                </a>
+
+                <a href="#interests" class="secondary-button">
+                    Explore My Interests
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="gujarati">
+
+            <div class="eyebrow">
+                વ્યક્તિગત પોર્ટફોલિયો
+            </div>
+
+            <h1>
+                ઉર્મિલા <span>ખેર</span>
+            </h1>
+
+            <p class="hero-description">
+                મારા વ્યક્તિગત પોર્ટફોલિયોમાં આપનું સ્વાગત છે —
+                અહીં હું મારી કહાની, મને ગમતી વસ્તુઓ,
+                મારી સુંદર યાદો અને મારા જીવનના અનુભવો
+                વિશે શેર કરું છું.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#about" class="primary-button">
+                    મારી કહાની જાણો
+                </a>
+
+                <a href="#interests" class="secondary-button">
+                    મારી રુચિઓ જુઓ
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-photo">
+
+        <div class="photo-frame"></div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section class="about" id="about">
+
+    <div class="section-heading">
+
+        <div class="section-label">
+            <span class="english">01 — About Me</span>
+            <span class="gujarati">૦૧ — મારા વિશે</span>
+        </div>
+
+        <h2>
+
+            <span class="english">
+                A life built around love, family & meaningful moments.
+            </span>
+
+            <span class="gujarati">
+                પ્રેમ, પરિવાર અને સુંદર પળોથી બનેલું મારું જીવન.
+            </span>
+
+        </h2>
+
+    </div>
+
+
+    <div class="about-layout">
+
+        <div class="about-card">
+
+            <h3>
+                <span class="english">Hello, I'm Urmilla.</span>
+                <span class="gujarati">નમસ્તે, હું ઉર્મિલા છું.</span>
+            </h3>
+
+            <p>
+
+                <span class="english">
+                    I believe that a beautiful life is made
+                    from the people we love, the memories we
+                    create, and the simple things that bring
+                    happiness every day.
+                </span>
+
+                <span class="gujarati">
+                    મારું માનવું છે કે સુંદર જીવન એ લોકો,
+                    યાદો અને દરરોજની નાની-નાની ખુશીઓથી બને છે
+                    જેને આપણે પ્રેમ કરીએ છીએ.
+                </span>
+
+            </p>
+
+        </div>
+
+
+        <div class="about-text">
+
+            <div class="english">
+
+                <p>
+                    My name is <strong>Urmilla Kher</strong>.
+                    Throughout my life, I have found joy in
+                    family, meaningful relationships, creativity,
+                    and the everyday moments that make life special.
+                </p>
+
+                <p>
+                    I enjoy taking time for myself, discovering
+                    new stories through books, and bringing people
+                    together through food and cooking.
+                </p>
+
+                <p>
+                    My family and the people around me have always
+                    been an important part of my journey. Their
+                    love, laughter, and memories are treasures
+                    that I carry with me.
+                </p>
+
+                <div class="signature">
+                    With love, Urmilla ♥
+                </div>
+
+            </div>
+
+
+            <div class="gujarati">
+
+                <p>
+                    મારું નામ <strong>ઉર્મિલા ખેર</strong> છે.
+                    મારા જીવનમાં મને પરિવાર, સંબંધો,
+                    સર્જનાત્મકતા અને જીવનની નાની-નાની
+                    ખુશીઓમાં આનંદ મળે છે.
+                </p>
+
+                <p>
+                    મને મારા માટે સમય કાઢવો, પુસ્તકો દ્વારા
+                    નવી કહાનીઓ શોધવી અને રસોઈ દ્વારા લોકોને
+                    એકસાથે લાવવાનું ખૂબ ગમે છે.
+                </p>
+
+                <p>
+                    મારો પરિવાર અને મારી આસપાસના લોકો હંમેશાં
+                    મારી જીવનયાત્રાનો મહત્વપૂર્ણ ભાગ રહ્યા છે.
+                    તેમનો પ્રેમ, હાસ્ય અને યાદો મારા માટે અમૂલ્ય છે.
+                </p>
+
+                <div class="signature">
+                    પ્રેમ સાથે, ઉર્મિલા ♥
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     INTERESTS
+========================= -->
+
+<section class="interests" id="interests">
+
+    <div class="section-heading">
+
+        <div class="section-label">
+
+            <span class="english">
+                02 — My Interests
+            </span>
+
+            <span class="gujarati">
+                ૦૨ — મારી રુચિઓ
+            </span>
+
+        </div>
+
+        <h2>
+
+            <span class="english">
+                The things that bring me joy.
+            </span>
+
+            <span class="gujarati">
+                જે વસ્તુઓ મને આનંદ આપે છે.
+            </span>
+
+        </h2>
+
+        <p>
+
+            <span class="english">
+                Two passions that have a special place in my life.
+            </span>
+
+            <span class="gujarati">
+                મારા જીવનમાં ખાસ સ્થાન ધરાવતી બે રુચિઓ.
+            </span>
+
+        </p>
+
+    </div>
+
+
+    <div class="interest-grid">
+
+        <div class="interest-card">
+
+            <div class="interest-icon">
+                📚
+            </div>
+
+            <h3>
+
+                <span class="english">Reading</span>
+                <span class="gujarati">વાંચન</span>
+
+            </h3>
+
+            <p>
+
+                <span class="english">
+                    Reading gives me a chance to slow down,
+                    explore new ideas, experience different
+                    stories, and enjoy peaceful moments with
+                    a good book.
+                </span>
+
+                <span class="gujarati">
+                    વાંચન મને શાંતિથી સમય પસાર કરવા,
+                    નવા વિચારો જાણવા, અલગ-અલગ કહાનીઓ
+                    અનુભવવા અને સારા પુસ્તકનો આનંદ
+                    માણવાની તક આપે છે.
+                </span>
+
+            </p>
+
+        </div>
+
+
+        <div class="interest-card">
+
+            <div class="interest-icon">
+                👩‍🍳
+            </div>
+
+            <h3>
+
+                <span class="english">Cooking</span>
+                <span class="gujarati">રસોઈ</span>
+
+            </h3>
+
+            <p>
+
+                <span class="english">
+                    Cooking is one of the ways I express
+                    care and love. Preparing delicious meals
+                    and sharing them with family makes every
+                    gathering more special.
+                </span>
+
+                <span class="gujarati">
+                    રસોઈ બનાવવી એ પ્રેમ અને લાગણી વ્યક્ત
+                    કરવાની મારી એક રીત છે. સ્વાદિષ્ટ ભોજન
+                    બનાવીને પરિવાર સાથે વહેંચવાથી દરેક
+                    મુલાકાત વધુ ખાસ બને છે.
+                </span>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     HIGHLIGHTS
+========================= -->
+
+<section class="highlights" id="highlights">
+
+    <div class="section-heading">
+
+        <div class="section-label">
+
+            <span class="english">
+                03 — Life Highlights
+            </span>
+
+            <span class="gujarati">
+                ૦૩ — જીવનની ખાસ બાબતો
+            </span>
+
+        </div>
+
+        <h2>
+
+            <span class="english">
+                The moments that matter.
+            </span>
+
+            <span class="gujarati">
+                મારા માટે મહત્વપૂર્ણ પળો.
+            </span>
+
+        </h2>
+
+    </div>
+
+
+    <div class="highlight-grid">
+
+        <div class="highlight">
+
+            <div class="highlight-number">
+                01
+            </div>
+
+            <h3>
+
+                <span class="english">
+                    Family
+                </span>
+
+                <span class="gujarati">
+                    પરિવાર
+                </span>
+
+            </h3>
+
+            <p>
+
+                <span class="english">
+                    Building meaningful relationships
+                    and creating memories with the
+                    people closest to me.
+                </span>
+
+                <span class="gujarati">
+                    મારા સૌથી નજીકના લોકો સાથે
+                    સુંદર સંબંધો અને યાદો બનાવવી.
+                </span>
+
+            </p>
+
+        </div>
+
+
+        <div class="highlight">
+
+            <div class="highlight-number">
+                02
+            </div>
+
+            <h3>
+
+                <span class="english">
+                    Traditions
+                </span>
+
+                <span class="gujarati">
+                    પરંપરાઓ
+                </span>
+
+            </h3>
+
+            <p>
+
+                <span class="english">
+                    Appreciating traditions, celebrations,
+                    food, stories, and the values passed
+                    from one generation to another.
+                </span>
+
+                <span class="gujarati">
+                    પરંપરાઓ, ઉજવણીઓ, ભોજન, કહાનીઓ અને
+                    એક પેઢીથી બીજી પેઢી સુધી પહોંચતા
+                    મૂલ્યોને સાચવવા.
+                </span>
+
+            </p>
+
+        </div>
+
+
+        <div class="highlight">
+
+            <div class="highlight-number">
+                03
+            </div>
+
+            <h3>
+
+                <span class="english">
+                    Memories
+                </span>
+
+                <span class="gujarati">
+                    યાદો
+                </span>
+
+            </h3>
+
+            <p>
+
+                <span class="english">
+                    Treasuring the everyday moments that
+                    become the stories we remember forever.
+                </span>
+
+                <span class="gujarati">
+                    રોજિંદી એવી પળોને સાચવવી જે હંમેશાં
+                    યાદ રહે તેવી કહાનીઓ બની જાય છે.
+                </span>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FAMILY
+========================= -->
+
+<section class="family">
+
+    <div class="family-content">
+
+        <div class="section-label">
+
+            <span class="english">
+                04 — What Matters Most
+            </span>
+
+            <span class="gujarati">
+                ૦૪ — સૌથી મહત્વપૂર્ણ
+            </span>
+
+        </div>
+
+
+        <div class="family-quote">
+
+            <span class="english">
+                "The greatest treasures in life
+                are the people we share it with."
+            </span>
+
+            <span class="gujarati">
+                "જીવનના સૌથી મોટા ખજાના એ લોકો છે
+                જેમની સાથે આપણે જીવન વહેંચીએ છીએ."
+            </span>
+
+        </div>
+
+
+        <p class="family-text">
+
+            <span class="english">
+                Family, love, kindness, and togetherness
+                are at the heart of my life. Every celebration,
+                meal, conversation, and shared moment adds
+                another beautiful page to my story.
+            </span>
+
+            <span class="gujarati">
+                પરિવાર, પ્રેમ, દયા અને એકતા મારા જીવનના
+                કેન્દ્રમાં છે. દરેક ઉજવણી, ભોજન, વાતચીત
+                અને સાથે વિતાવેલી પળ મારી કહાનીમાં
+                એક સુંદર નવું પાનું ઉમેરે છે.
+            </span>
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     GALLERY
+========================= -->
+
+<section class="gallery" id="gallery">
+
+    <div class="section-heading">
+
+        <div class="section-label">
+
+            <span class="english">
+                05 — Gallery
+            </span>
+
+            <span class="gujarati">
+                ૦૫ — ગેલેરી
+            </span>
+
+        </div>
+
+        <h2>
+
+            <span class="english">
+                Moments worth remembering.
+            </span>
+
+            <span class="gujarati">
+                યાદ રાખવા જેવી સુંદર પળો.
+            </span>
+
+        </h2>
+
+        <p>
+
+            <span class="english">
+                A collection of photographs and memories.
+            </span>
+
+            <span class="gujarati">
+                ફોટા અને સુંદર યાદોનો સંગ્રહ.
+            </span>
+
+        </p>
+
+    </div>
+
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item">
+
+            <div class="gallery-overlay">
+
+                <span class="english">
+                    Beautiful Memories
+                </span>
+
+                <span class="gujarati">
+                    સુંદર યાદો
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="gallery-item">
+
+            <div class="gallery-overlay">
+
+                <span class="english">
+                    Family
+                </span>
+
+                <span class="gujarati">
+                    પરિવાર
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="gallery-item">
+
+            <div class="gallery-overlay">
+
+                <span class="english">
+                    Special Moments
+                </span>
+
+                <span class="gujarati">
+                    ખાસ પળો
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="gallery-item">
+
+            <div class="gallery-overlay">
+
+                <span class="english">
+                    Celebrations
+                </span>
+
+                <span class="gujarati">
+                    ઉજવણીઓ
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="gallery-item">
+
+            <div class="gallery-overlay">
+
+                <span class="english">
+                    Life & Love
+                </span>
+
+                <span class="gujarati">
+                    જીવન અને પ્રેમ
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section class="contact" id="contact">
+
+    <div class="contact-box">
+
+        <div>
+
+            <div class="section-heading">
+
+                <div class="section-label">
+
+                    <span class="english">
+                        06 — Contact
+                    </span>
+
+                    <span class="gujarati">
+                        ૦૬ — સંપર્ક
+                    </span>
+
+                </div>
+
+                <h2>
+
+                    <span class="english">
+                        Let's stay connected.
+                    </span>
+
+                    <span class="gujarati">
+                        ચાલો સંપર્કમાં રહીએ.
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    <span class="english">
+                        Thank you for visiting my portfolio.
+                        I hope you enjoyed learning a little
+                        about my life and the things I love.
+                    </span>
+
+                    <span class="gujarati">
+                        મારા પોર્ટફોલિયોની મુલાકાત લેવા બદલ આભાર.
+                        આશા છે કે તમને મારા જીવન અને મને ગમતી
+                        વસ્તુઓ વિશે જાણીને આનંદ થયો હશે.
+                    </span>
+
+                </p>
+
+            </div>
+
+
+            <div class="contact-details">
+
+                <div class="contact-detail">
+                    💗 Urmilla Kher
+                </div>
+
+                <div class="contact-detail">
+
+                    <span class="english">
+                        📍 Personal Portfolio
+                    </span>
+
+                    <span class="gujarati">
+                        📍 વ્યક્તિગત પોર્ટફોલિયો
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <a href="#home" class="contact-button">
+
+            <span class="english">
+                Back to Top ↑
+            </span>
+
+            <span class="gujarati">
+                ઉપર જાઓ ↑
+            </span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div>
+
+        <strong>
+            Urmilla Kher
+        </strong>
+
+        <span class="english">
+            — Personal Portfolio
+        </span>
+
+        <span class="gujarati">
+            — વ્યક્તિગત પોર્ટફોલિયો
+        </span>
+
+    </div>
+
+    <div>
+        © 2026 Urmilla Kher
+    </div>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   LANGUAGE SWITCHER
+========================= */
+
+function toggleLanguage() {
+
+    document.body.classList.toggle("gujarati-mode");
+
+    if (document.body.classList.contains("gujarati-mode")) {
+
+        document.documentElement.lang = "gu";
+
+        localStorage.setItem(
+            "urmilla-language",
+            "gujarati"
+        );
+
+    } else {
+
+        document.documentElement.lang = "en";
+
+        localStorage.setItem(
+            "urmilla-language",
+            "english"
+        );
+
+    }
+}
+
+
+/* Remember selected language */
+
+const savedLanguage =
+    localStorage.getItem("urmilla-language");
+
+if (savedLanguage === "gujarati") {
+
+    document.body.classList.add("gujarati-mode");
+
+    document.documentElement.lang = "gu";
+
+}
+
+</script>
+
+</body>
+</html>
